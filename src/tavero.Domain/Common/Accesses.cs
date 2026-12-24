@@ -21,7 +21,6 @@ public class Accesses
         Caixa = caixa;
         Atendente = atendente;
         Financeiro = financeiro;
-        Role = role.ObterRole(role);
     }
     public void Atualizar(string proprietario, string administrador, string gerente, string caixa, string atendente, string financeiro)
     {
