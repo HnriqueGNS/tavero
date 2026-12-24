@@ -1,5 +1,10 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/tavero.Api/tavero.Api.csproj" />
+    <Project Path="src/tavero.Domain/tavero.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/tavero.Api.Tests/tavero.Api.Tests.csproj" />
+    <Project Path="tests/tavero.Domain.Tests/tavero.Domain.Tests.csproj" />
   </Folder>
 </Solution>

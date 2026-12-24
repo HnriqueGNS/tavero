@@ -29,12 +29,10 @@ public sealed record Money : IComparable<Money>
 
      public Money Adicionar(Money outro)
     {
-        ExigirMesmaMoeda(outro);
         return new Money(Quantidade + outro.Quantidade, Moeda);
     }
     public Money Subtrair(Money outro)
     {
-        ExigirMesmaMoeda(outro);
         return new Money(Quantidade - outro.Quantidade, Moeda);
     }
     public Money Multiplicar(decimal fator)
@@ -59,7 +57,6 @@ public sealed record Money : IComparable<Money>
         {
             return 1;
         }
-        ExigirMesmaMoeda(outro);
         return Quantidade.CompareTo(outro.Quantidade);
     }
     public static Money operator + (Money esquerda, Money direita)
@@ -100,7 +97,7 @@ public sealed record Money : IComparable<Money>
     }
     public override string ToString()
     {
-        return $"{Quantidade.ToString($"F2", CultureInfo.InvariantCulture)} {Moeda.ToString("0.00", CultureInfo.InvariantCulture)}";
+        return $"{Quantidade.ToString($"F2", CultureInfo.InvariantCulture)} {Moeda}";
     }
      
 }

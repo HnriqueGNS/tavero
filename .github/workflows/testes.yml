@@ -1,0 +1,35 @@
+name: Testes
+
+# Roda a cada push, em qualquer branch. O resultado aparece no Pull Request.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Compilar e testar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Instalar o .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Compilar
+        run: dotnet build tavero.slnx
+
+      - name: Casos de teste
+        run: dotnet test tavero.slnx --no-build --filter "Categoria!=Exploratorio"
+
+      # Roda mesmo que os casos de teste falhem, para mostrar todos os problemas de uma vez.
+      - name: Testes exploratórios da API
+        if: ${{ !cancelled() }}
+        run: dotnet test tests/tavero.Api.Tests --no-build --filter "Categoria=Exploratorio"
